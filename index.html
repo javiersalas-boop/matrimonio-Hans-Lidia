@@ -578,96 +578,75 @@
   .cerimonia-container {
     background: var(--white);
     border-radius: 16px;
-    padding: 2rem;
+    padding: 2rem 1rem;
     box-shadow: 0 2px 20px var(--shadow);
     border: 1px solid rgba(180,155,105,0.1);
     overflow-x: auto;
   }
-  .cerimonia-schema {
-    min-width: 340px;
-    max-width: 700px;
+  .cer-schema {
+    min-width: 320px;
+    max-width: 800px;
     margin: 0 auto;
     font-family: 'Jost', sans-serif;
   }
-  .altare-box {
-    background: linear-gradient(135deg, var(--deep), #3d3028);
-    color: var(--gold-light);
-    border-radius: 12px;
-    padding: 1rem 2rem;
+  .cer-altare {
     text-align: center;
-    margin-bottom: 1.5rem;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 1.3rem;
-    letter-spacing: 0.1em;
-    box-shadow: 0 4px 20px rgba(44,36,32,0.3);
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
   }
-  .sposi-row {
+  .cer-sposi-row {
     display: flex;
     justify-content: center;
-    gap: 2rem;
-    margin-bottom: 1.5rem;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
   }
-  .sedia-sposo, .sedia-sposa {
-    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  .cer-sedia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
   }
-  .sedia-svg { font-size: 2.2rem; line-height:1; }
-  .sedia-nome {
-    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--deep); font-weight: 400; text-align: center; max-width: 80px;
+  .cer-sedia-nome {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    font-weight: 400;
+    text-align: center;
+    max-width: 70px;
+    line-height: 1.2;
   }
-  .sedia-ruolo {
-    font-size: 0.62rem; color: var(--gold); letter-spacing: 0.08em;
-    text-transform: uppercase; text-align: center;
-  }
-  .navata-divider {
-    display: flex; align-items: center; gap: 1rem; margin: 0.8rem 0;
-  }
-  .navata-line { flex:1; height:2px; background: linear-gradient(90deg, transparent, rgba(180,155,105,0.3), transparent); }
-  .navata-label { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-light); white-space:nowrap; }
-  .fila-row {
+  .cer-fila {
     display: grid;
-    grid-template-columns: 1fr 40px 1fr;
-    gap: 0.5rem;
-    margin-bottom: 0.6rem;
+    grid-template-columns: 1fr 30px 1fr;
+    gap: 0.3rem;
+    margin-bottom: 1.2rem;
     align-items: start;
   }
-  .fila-lato { display: flex; flex-direction: column; gap: 0.4rem; }
-  .fila-lato.destra { align-items: flex-end; }
-  .fila-navata { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .fila-numero {
+  .cer-lato {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+  }
+  .cer-lato.dx { justify-content: flex-start; }
+  .cer-lato.sx { justify-content: flex-end; }
+  .cer-navata {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0.5rem;
+  }
+  .cer-navata-num {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: 0.85rem;
-    color: var(--text-light);
+    font-size: 0.8rem;
+    color: rgba(180,155,105,0.5);
   }
-  .sedia-card {
-    display: flex; align-items: center; gap: 0.5rem;
-    background: var(--cream);
-    border-radius: 8px;
-    padding: 0.4rem 0.7rem;
-    border: 1px solid rgba(180,155,105,0.15);
-    cursor: pointer;
-    transition: all 0.2s;
-    min-width: 0;
-  }
-  .sedia-card:hover { border-color: var(--gold); background: rgba(180,155,105,0.07); }
-  .sedia-card.vuota { border-style: dashed; opacity: 0.5; }
-  .sedia-card.vuota:hover { opacity: 1; }
-  .sedia-card .emoji { font-size: 1.1rem; flex-shrink:0; }
-  .sedia-card .nome-posto { font-size: 0.75rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sedia-card .ruolo-posto { font-size: 0.62rem; color: var(--gold); }
-  .sedia-card.testimone { border-color: rgba(180,155,105,0.5); background: rgba(180,155,105,0.08); }
-  .sedia-card.genitore { border-color: rgba(150,130,200,0.4); background: rgba(150,130,200,0.06); }
-  .sedia-card.speciale { border-color: rgba(200,150,100,0.5); background: rgba(200,150,100,0.08); }
-
-  .cerimonia-legenda {
-    display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;
-    padding-top: 1rem; border-top: 1px solid var(--blush);
-    justify-content: center;
-  }
-  .legenda-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: var(--text-light); }
-  .legenda-dot { width: 10px; height: 10px; border-radius: 50%; }
 
   /* Animated ring in sidebar */
   .sidebar-ring {
@@ -1718,6 +1697,22 @@ function removeInvitato(id) {
 
 const stateColors = { 'Confermato':'badge-green', 'Declinato':'badge-rose', 'In attesa':'badge-orange' };
 
+function editInvitato(id) {
+  const inv = state.invitati.find(i => i.id === id);
+  if(!inv) return;
+  const nuovoNome = prompt('Modifica nome:', inv.nome);
+  if(nuovoNome && nuovoNome.trim()) {
+    inv.nome = nuovoNome.trim();
+    save(); renderInvitati();
+    showToast('Nome aggiornato ✓');
+  }
+}
+
+function changeStatoInvitato(id, nuovoStato) {
+  const inv = state.invitati.find(i => i.id === id);
+  if(inv) { inv.stato = nuovoStato; save(); renderInvitati(); updateDashboard(); }
+}
+
 function renderInvitati() {
   const qHans = (document.getElementById('inv-search-hans')||{}).value?.toLowerCase() || '';
   const qLidia = (document.getElementById('inv-search-lidia')||{}).value?.toLowerCase() || '';
@@ -1742,10 +1737,21 @@ function renderInvitati() {
     empty.style.display = list.length ? 'none' : 'block';
     tbody.innerHTML = list.map(i => `
       <tr>
-        <td><strong>${i.nome}</strong></td>
+        <td>
+          <div style="display:flex; align-items:center; gap:0.5rem">
+            <strong>${i.nome}</strong>
+            <button onclick="editInvitato(${i.id})" style="background:none; border:none; cursor:pointer; color:var(--gold); font-size:0.85rem; padding:0.1rem 0.3rem; border-radius:4px; transition:all 0.2s" title="Modifica nome">✏️</button>
+          </div>
+        </td>
         <td style="color:var(--text-light)">${i.email||'—'}</td>
         <td>${i.tavolo ? `#${i.tavolo}` : '—'}</td>
-        <td><span class="badge ${stateColors[i.stato]||'badge-gray'}">${i.stato}</span></td>
+        <td>
+          <select onchange="changeStatoInvitato(${i.id}, this.value)" style="font-size:0.72rem; padding:0.2rem 0.4rem; border-radius:6px; border:1px solid rgba(180,155,105,0.3); background:var(--cream); color:var(--text); cursor:pointer">
+            <option ${i.stato==='In attesa'?'selected':''}>In attesa</option>
+            <option ${i.stato==='Confermato'?'selected':''}>Confermato</option>
+            <option ${i.stato==='Declinato'?'selected':''}>Declinato</option>
+          </select>
+        </td>
         <td style="color:var(--text-light); font-size:0.78rem">${i.note||'—'}</td>
         <td><button class="btn btn-danger btn-sm" onclick="removeInvitato(${i.id})">✕</button></td>
       </tr>
@@ -2298,78 +2304,65 @@ function renderCerimonia() {
   const schema = document.getElementById('cerimonia-schema');
   if(!schema) return;
   const posti = state.cerimonia || [];
+  const maxFila = Math.max(3, ...(posti.length ? posti.map(p => p.fila) : [3]));
 
-  // Find max fila
-  const maxFila = Math.max(5, ...posti.map(p => p.fila));
+  const sediaSVG = (nome, color='#2c2420', id=null) => `
+    <div class="cer-sedia" style="position:relative">
+      <div class="cer-sedia-nome" style="color:${color}">${nome}</div>
+      <svg width="50" height="55" viewBox="0 0 50 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="25" cy="14" r="12" stroke="${color}" stroke-width="1.5" fill="none"/>
+        <path d="M6 55 Q6 34 25 32 Q44 34 44 55" stroke="${color}" stroke-width="1.5" fill="none"/>
+      </svg>
+      ${id !== null ? `<button onclick="removeCerimoniaPosto(${id})" style="position:absolute;top:0;right:-2px;background:var(--rose);color:white;border:none;border-radius:50%;width:16px;height:16px;font-size:0.6rem;cursor:pointer;line-height:16px;text-align:center;padding:0">✕</button>` : ''}
+    </div>
+  `;
 
-  // Group by fila and lato
   const byFila = {};
   for(let i = 1; i <= maxFila; i++) byFila[i] = { sx: [], dx: [] };
   posti.forEach(p => { if(byFila[p.fila]) byFila[p.fila][p.lato].push(p); });
 
-  const makeCard = (p) => `
-    <div class="sedia-card ${p.ruolo}" title="${ruoloLabel[p.ruolo]}">
-      <span class="emoji">${ruoloEmoji[p.ruolo]}</span>
-      <div style="min-width:0">
-        <div class="nome-posto">${p.nome}</div>
-        <div class="ruolo-posto">${ruoloLabel[p.ruolo]}</div>
-      </div>
-      <button onclick="removeCerimoniaPosto(${p.id})" style="margin-left:auto; background:none; border:none; cursor:pointer; color:var(--text-light); font-size:0.8rem; padding:0 0.2rem; flex-shrink:0">✕</button>
-    </div>
-  `;
-
-  const makeEmpty = (lato, fila) => `
-    <div class="sedia-card vuota" onclick="quickAddPosto('${lato}',${fila})" title="Clicca per aggiungere">
-      <span class="emoji">🪑</span>
-      <div class="nome-posto" style="color:var(--text-light)">Vuoto</div>
-    </div>
-  `;
-
   let html = `
-    <div class="altare-box">✝ Altare</div>
-    <div class="sposi-row">
-      <div class="sedia-sposo">
-        <div class="sedia-svg">🤵🏻‍♂️</div>
-        <div class="sedia-nome">${state.groomName||'Hans'}</div>
-        <div class="sedia-ruolo">Sposo</div>
-      </div>
-      <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.8rem; color:var(--gold); align-self:center">♥</div>
-      <div class="sedia-sposa">
-        <div class="sedia-svg">👰🏻‍♀️</div>
-        <div class="sedia-nome">${state.brideName||'Lidia'}</div>
-        <div class="sedia-ruolo">Sposa</div>
-      </div>
+    <div style="text-align:center; margin-bottom:0.8rem">
+      <div style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--text-light); margin-bottom:0.3rem">✦ Altare ✦</div>
+      <div style="height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0 auto; max-width:200px"></div>
     </div>
-    <div class="navata-divider">
-      <div class="navata-line"></div>
-      <div class="navata-label">🤵🏻‍♂️ Hans &nbsp;|&nbsp; navata &nbsp;|&nbsp; Lidia 👰🏻‍♀️</div>
-      <div class="navata-line"></div>
+    <div style="display:flex; justify-content:center; gap:2rem; margin-bottom:2rem">
+      ${sediaSVG('SPOSA', 'var(--rose)')}
+      ${sediaSVG('SPOSO', 'var(--deep)')}
+    </div>
+    <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem; opacity:0.5">
+      <div style="flex:1; height:1px; background:var(--gold)"></div>
+      <div style="font-size:0.58rem; letter-spacing:0.2em; color:var(--gold); white-space:nowrap">HANS ← navata → LIDIA</div>
+      <div style="flex:1; height:1px; background:var(--gold)"></div>
     </div>
   `;
 
-  for(let i = 1; i <= maxFila; i++) {
-    const sx = byFila[i].sx;
-    const dx = byFila[i].dx;
-    const maxCards = Math.max(1, sx.length, dx.length);
-    html += `<div class="fila-row">
-      <div class="fila-lato">
-        ${sx.length ? sx.map(makeCard).join('') : makeEmpty('sx', i)}
+  for(let f = 1; f <= maxFila; f++) {
+    const sx = byFila[f].sx;
+    const dx = byFila[f].dx;
+
+    const latoSx = sx.length
+      ? sx.map(p => sediaSVG(p.nome.split(' ')[0].toUpperCase(), '#2c2420', p.id)).join('')
+      : `<div class="cer-sedia" onclick="quickAddPosto('sx',${f})" style="cursor:pointer;opacity:0.25" title="Aggiungi">
+           <div class="cer-sedia-nome">+</div>
+           <svg width="50" height="55" viewBox="0 0 50 55" fill="none"><circle cx="25" cy="14" r="12" stroke="#b89a6a" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M6 55 Q6 34 25 32 Q44 34 44 55" stroke="#b89a6a" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+         </div>`;
+
+    const latoDx = dx.length
+      ? dx.map(p => sediaSVG(p.nome.split(' ')[0].toUpperCase(), '#2c2420', p.id)).join('')
+      : `<div class="cer-sedia" onclick="quickAddPosto('dx',${f})" style="cursor:pointer;opacity:0.25" title="Aggiungi">
+           <div class="cer-sedia-nome">+</div>
+           <svg width="50" height="55" viewBox="0 0 50 55" fill="none"><circle cx="25" cy="14" r="12" stroke="#b89a6a" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M6 55 Q6 34 25 32 Q44 34 44 55" stroke="#b89a6a" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+         </div>`;
+
+    html += `
+      <div style="display:grid; grid-template-columns:1fr 24px 1fr; gap:0.3rem; margin-bottom:1rem; align-items:end">
+        <div style="display:flex; gap:0.3rem; justify-content:flex-end; flex-wrap:wrap">${latoSx}</div>
+        <div style="text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.75rem; color:rgba(180,155,105,0.4); padding-bottom:0.5rem">${f}</div>
+        <div style="display:flex; gap:0.3rem; justify-content:flex-start; flex-wrap:wrap">${latoDx}</div>
       </div>
-      <div class="fila-navata"><span class="fila-numero">${i}</span></div>
-      <div class="fila-lato destra">
-        ${dx.length ? dx.map(makeCard).join('') : makeEmpty('dx', i)}
-      </div>
-    </div>`;
+    `;
   }
-
-  html += `
-    <div class="cerimonia-legenda">
-      <div class="legenda-item"><div class="legenda-dot" style="background:rgba(180,155,105,0.5)"></div> Testimone</div>
-      <div class="legenda-item"><div class="legenda-dot" style="background:rgba(150,130,200,0.4)"></div> Genitore</div>
-      <div class="legenda-item"><div class="legenda-dot" style="background:rgba(200,150,100,0.5)"></div> Ospite speciale</div>
-      <div class="legenda-item"><div class="legenda-dot" style="background:var(--blush)"></div> Ospite</div>
-    </div>
-  `;
 
   schema.innerHTML = html;
 }
