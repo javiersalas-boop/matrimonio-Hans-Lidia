@@ -179,7 +179,7 @@
 
   .sidebar {
     width: 260px; min-height: 100vh;
-    background: var(--deep);
+    background: #3d3028;
     display: flex; flex-direction: column;
     padding: 2.5rem 0;
     position: fixed; top: 0; left: 0; bottom: 0;
@@ -222,9 +222,11 @@
     transition: transform 0.25s ease;
     border-radius: 0 2px 2px 0;
   }
-  .nav-item:hover { color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.03); }
-  .nav-item.active { color: var(--gold-light); background: rgba(180,155,105,0.07); }
+  .nav-item { color: rgba(255,255,255,0.65); }
+  .nav-item:hover { color: rgba(255,255,255,0.95); background: rgba(255,255,255,0.06); }
+  .nav-item.active { color: var(--gold-light); background: rgba(180,155,105,0.15); }
   .nav-item.active::before { transform: scaleY(1); }
+  .sidebar-logo p { font-size: 0.7rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-top: 0.2rem; }
   .nav-icon { font-size: 1rem; min-width: 1rem; }
 
   /* Main content */
@@ -572,6 +574,53 @@
     min-width: 1.5rem;
   }
 
+  /* Tips accordion */
+  .tip-section { margin-bottom: 1.2rem; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 15px var(--shadow); }
+  .tip-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    background: var(--white);
+    cursor: pointer;
+    border: 1px solid rgba(180,155,105,0.15);
+    border-radius: 12px;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .tip-header:hover { background: rgba(180,155,105,0.05); border-color: var(--gold); }
+  .tip-header.open { border-radius: 12px 12px 0 0; border-color: var(--gold); background: var(--deep); color: var(--gold-light); }
+  .tip-header-left { display: flex; align-items: center; gap: 0.8rem; }
+  .tip-icon { font-size: 1.4rem; }
+  .tip-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; font-weight: 300; }
+  .tip-arrow { font-size: 0.8rem; transition: transform 0.3s; color: var(--gold); }
+  .tip-header.open .tip-arrow { transform: rotate(180deg); }
+  .tip-body {
+    background: var(--white);
+    border: 1px solid var(--gold);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .tip-body.open { max-height: 2000px; padding: 1.5rem; }
+  .tip-item {
+    display: flex; gap: 1rem; padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(180,155,105,0.1);
+  }
+  .tip-item:last-child { border-bottom: none; }
+  .tip-bullet { color: var(--gold); font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .tip-text { font-size: 0.85rem; color: var(--text); line-height: 1.6; }
+  .tip-text strong { color: var(--deep); font-weight: 500; }
+  .tip-tag {
+    display: inline-block; padding: 0.15rem 0.6rem; border-radius: 20px;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.8rem; margin-right: 0.4rem;
+  }
+  .tag-risparmio { background: rgba(120,180,130,0.15); color: #5a8f65; }
+  .tag-importante { background: rgba(180,155,105,0.15); color: var(--gold); }
+  .tag-domanda { background: rgba(150,130,200,0.15); color: #8060b0; }
+
   input[type=range] { width: 100%; accent-color: var(--gold); }
 
   /* ── SCHEMA CERIMONIA ── */
@@ -769,6 +818,9 @@
       </button>
       <button class="nav-item" onclick="showPage('checklist', this)" style="touch-action:manipulation">
         <span class="nav-icon">✓</span> Checklist
+      </button>
+      <button class="nav-item" onclick="showPage('tips', this)" style="touch-action:manipulation">
+        <span class="nav-icon">💡</span> Guida & Tips
       </button>
     </aside>
 
@@ -1346,6 +1398,17 @@
         <div id="checklist-list"></div>
       </div>
 
+      <!-- TIPS -->
+      <div class="page" id="page-tips">
+        <div class="page-header">
+          <h2>Guida & Tips 💡</h2>
+          <p>Consigli pratici per organizzare il matrimonio perfetto</p>
+        </div>
+
+        <!-- Accordion tips -->
+        <div id="tips-container"></div>
+      </div>
+
     </main>
   </div>
 </div>
@@ -1578,6 +1641,7 @@ function showPage(id, btn) {
   if(id === 'budget') { renderBudget(); updateBudgetDisplay(); }
   if(id === 'checklist') renderChecklist();
   if(id === 'data') loadDataPage();
+  if(id === 'tips') renderTips();
   if(id === 'testimoni') { renderTestimoni(); renderTestimoniTasks(); }
   updateDashboard();
   closeSidebar();
@@ -2391,6 +2455,131 @@ async function scaricaSchemaImg() {
   link.href = canvas.toDataURL();
   link.click();
   showToast('✅ Immagine scaricata!');
+}
+
+// ── TIPS ──
+const tipsData = [
+  {
+    icon: '🏛',
+    title: 'Come scegliere la location',
+    items: [
+      { tag: 'importante', text: '<strong>Visita sempre di persona</strong> — le foto non bastano. Controlla la luce naturale, il rumore esterno, i bagni e i parcheggi.' },
+      { tag: 'importante', text: '<strong>Verifica la capienza reale</strong> — chiedi il numero massimo di ospiti seduti, non in piedi. Meglio avere spazio in più.' },
+      { tag: 'risparmio', text: '<strong>Evita i sabati di alta stagione</strong> (maggio-settembre) — una location il venerdì o domenica può costare il 30-40% in meno.' },
+      { tag: 'risparmio', text: '<strong>Confronta almeno 3 location</strong> prima di decidere — il prezzo è spesso trattabile, soprattutto fuori stagione.' },
+      { tag: 'importante', text: '<strong>Controlla cosa è incluso</strong> — alcune location includono tavoli, sedie, tendoni. Altre no. Calcola sempre il costo totale.' },
+      { tag: 'importante', text: '<strong>Leggi il contratto</strong> con attenzione — verifica la caparra, le penali di cancellazione e cosa succede in caso di maltempo.' },
+    ]
+  },
+  {
+    icon: '❓',
+    title: 'Domande da fare alla location',
+    items: [
+      { tag: 'domanda', text: '<strong>"Possiamo portare il nostro catering?"</strong> — alcune location impongono i loro fornitori a prezzi più alti.' },
+      { tag: 'domanda', text: '<strong>"Fino a che ora possiamo fare musica?"</strong> — le limitazioni sui decibel e gli orari possono rovinare la serata.' },
+      { tag: 'domanda', text: '<strong>"Quanti matrimoni fate nello stesso giorno?"</strong> — alcune location fanno più eventi in parallelo.' },
+      { tag: 'domanda', text: '<strong>"C\'è un piano B in caso di pioggia?"</strong> — fondamentale per cerimonie e ricevimenti all\'aperto.' },
+      { tag: 'domanda', text: '<strong>"Sono inclusi tavoli, sedie e tendoni?"</strong> — o dobbiamo noleggiarli separatamente?' },
+      { tag: 'domanda', text: '<strong>"Quanto tempo abbiamo per allestimento e smontaggio?"</strong> — spesso non è incluso nel pacchetto base.' },
+      { tag: 'domanda', text: '<strong>"Ci sono restrizioni sui fuochi d\'artificio o sui coriandoli?"</strong> — molte location le vietano.' },
+      { tag: 'domanda', text: '<strong>"Quanti parcheggi ci sono?"</strong> — fondamentale se gli ospiti arrivano in auto.' },
+    ]
+  },
+  {
+    icon: '💰',
+    title: 'Come risparmiare senza rinunciare alla qualità',
+    items: [
+      { tag: 'risparmio', text: '<strong>Matrimonio in settimana o domenica</strong> — risparmio fino al 40% su location e catering.' },
+      { tag: 'risparmio', text: '<strong>Lista ospiti ridotta</strong> — ogni ospite costa in media €80-150 (cena, bomboniera, posto). Meno ospiti = più qualità per tutti.' },
+      { tag: 'risparmio', text: '<strong>Fiori di stagione</strong> — usare fiori di stagione può dimezzare il costo dell\'allestimento floreale.' },
+      { tag: 'risparmio', text: '<strong>Buffet invece del servizio al tavolo</strong> — più conviviale e meno costoso del servizio formale.' },
+      { tag: 'risparmio', text: '<strong>Fotografo emergente</strong> — un fotografo con 2-3 anni di esperienza costa la metà ma può dare risultati eccellenti.' },
+      { tag: 'risparmio', text: '<strong>Partecipazioni digitali</strong> — un save-the-date digitale elegante via WhatsApp ti fa risparmiare centinaia di euro.' },
+      { tag: 'risparmio', text: '<strong>Playlist invece del DJ</strong> — una buona playlist curata da voi su Spotify e un impianto noleggiato può bastare.' },
+      { tag: 'risparmio', text: '<strong>Torta semplice</strong> — una torta a 3 piani con decorazione minimal costa molto meno di torte elaborate e spesso è più buona.' },
+    ]
+  },
+  {
+    icon: '📋',
+    title: 'Su cosa NON risparmiare',
+    items: [
+      { tag: 'importante', text: '<strong>Fotografo e videomaker</strong> — sono i ricordi che vi resteranno per sempre. Non è il momento di tagliare.' },
+      { tag: 'importante', text: '<strong>Catering e cibo</strong> — gli ospiti ricordano sempre cosa hanno mangiato. Meglio meno portate ma di qualità.' },
+      { tag: 'importante', text: '<strong>Abito della sposa</strong> — non dover rimpiangere l\'abito del giorno più importante della tua vita.' },
+      { tag: 'importante', text: '<strong>La cerimonia in sé</strong> — officiant, allestimento cerimonia, musica dal vivo durante la cerimonia meritano investimento.' },
+      { tag: 'importante', text: '<strong>Trasporto degli sposi</strong> — arrivare in ritardo o con problemi logistici rovina l\'inizio della giornata.' },
+    ]
+  },
+  {
+    icon: '📅',
+    title: 'Timeline ideale organizzazione',
+    items: [
+      { tag: 'importante', text: '<strong>12+ mesi prima</strong> — fissare la data, scegliere e prenotare la location, definire il budget totale.' },
+      { tag: 'importante', text: '<strong>10-12 mesi prima</strong> — scegliere fotografo e videomaker, prenotare il catering, lista invitati definitiva.' },
+      { tag: 'importante', text: '<strong>8-10 mesi prima</strong> — abito sposa (richiede molti mesi per consegna), partecipazioni, luna di miele.' },
+      { tag: 'importante', text: '<strong>6 mesi prima</strong> — confermare tutti i fornitori, scegliere fiori e allestimento, musica.' },
+      { tag: 'importante', text: '<strong>3 mesi prima</strong> — inviare le partecipazioni, conferme ospiti, prove abito.' },
+      { tag: 'importante', text: '<strong>1 mese prima</strong> — conferma menu definitivo con catering, scaletta della giornata, disposizione tavoli.' },
+      { tag: 'risparmio', text: '<strong>1 settimana prima</strong> — sopralluogo finale alla location, briefing con tutti i fornitori, prepara borse di emergenza.' },
+    ]
+  },
+  {
+    icon: '💍',
+    title: 'Consigli per la cerimonia',
+    items: [
+      { tag: 'importante', text: '<strong>Prova il percorso</strong> dalla chiesa/comune alla location il giorno prima — calcola i tempi reali con traffico.' },
+      { tag: 'importante', text: '<strong>Assegna un "wedding coordinator" informale</strong> — un amico fidato che gestisce imprevisti mentre voi godete la giornata.' },
+      { tag: 'importante', text: '<strong>Musica dal vivo durante la cerimonia</strong> — anche solo un chitarrista o quartetto d\'archi rende la cerimonia magica.' },
+      { tag: 'risparmio', text: '<strong>Cerimonia simbolica</strong> — se già sposati civilmente, una cerimonia simbolica in location unica costa molto meno e si può personalizzare totalmente.' },
+      { tag: 'importante', text: '<strong>Prepara un kit di emergenza</strong> — aghi e filo, cerotti, antidolorifico, nastro biadesivo, spazzolino, deodorante, kit cucito.' },
+    ]
+  },
+  {
+    icon: '🌸',
+    title: 'Consigli per ridurre lo stress',
+    items: [
+      { tag: 'importante', text: '<strong>Delegate!</strong> — non potete fare tutto voi. Assegnate compiti specifici a familiari e testimoni di fiducia.' },
+      { tag: 'importante', text: '<strong>Mettete tutto per iscritto</strong> — ogni accordo con i fornitori deve essere confermato via email o contratto scritto.' },
+      { tag: 'importante', text: '<strong>Budget con riserva del 10%</strong> — mettete da parte il 10% del budget totale per imprevisti. Servono quasi sempre.' },
+      { tag: 'importante', text: '<strong>Staccate almeno un weekend al mese</strong> — senza parlare di matrimonio. La relazione viene prima dell\'evento.' },
+      { tag: 'risparmio', text: '<strong>Usate questo programma!</strong> — tenete tutto in un posto solo, condiviso con Lidia, aggiornato in tempo reale 💍' },
+    ]
+  },
+];
+
+function renderTips() {
+  const container = document.getElementById('tips-container');
+  if(!container) return;
+
+  container.innerHTML = tipsData.map((section, idx) => `
+    <div class="tip-section">
+      <div class="tip-header" onclick="toggleTip(${idx})" id="tip-header-${idx}">
+        <div class="tip-header-left">
+          <span class="tip-icon">${section.icon}</span>
+          <span class="tip-title">${section.title}</span>
+        </div>
+        <span class="tip-arrow">▼</span>
+      </div>
+      <div class="tip-body" id="tip-body-${idx}">
+        ${section.items.map(item => `
+          <div class="tip-item">
+            <span class="tip-bullet">◦</span>
+            <div class="tip-text">
+              <span class="tip-tag tag-${item.tag}">${item.tag === 'risparmio' ? '💰 Risparmio' : item.tag === 'domanda' ? '❓ Da chiedere' : '⭐ Importante'}</span><br>
+              ${item.text}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleTip(idx) {
+  const header = document.getElementById(`tip-header-${idx}`);
+  const body = document.getElementById(`tip-body-${idx}`);
+  header.classList.toggle('open');
+  body.classList.toggle('open');
 }
 
 // ── LOAD ALL ──
